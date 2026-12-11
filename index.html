@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adlarity Portfolio</title>
+<meta name="claude:search" content="A one-page portfolio website for an AI product-visuals studio that makes product videos and images for e-commerce brands. Visitors see a sample project with before photos and links to 360-degree and assembly product videos, a list of services, a three-step process and a contact section. Clean white studio look with black type and a single yellow accent, like an agency showreel page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, quiet studio; a seller who knows marketplaces
+   IDEA: a product photo studio's seamless sweep and turntable
+   PICTURE: the hero product on a sweep, ringed by a 360° turntable arc
+   COLOUR and TYPE: white, black, concrete planes, safety yellow on one element; Hanken Grotesk
+   LAYOUT: modest title, wide margins, one big exact picture, then work, services, process, contact */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#f1f1ee);--mute:light-dark(#5c5c58,#a9a9a3);--plane:light-dark(#ecece8,#262624);--line:light-dark(#d8d8d4,#3a3a37);--acc:#ffe600;--accInk:#111}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:500;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.6vw,40px)}
+p{margin:0}
+a{color:inherit}
+img{display:block;max-width:100%}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding:18px max(5vw,16px);border-bottom:1px solid var(--line)}
+.logo{font-weight:700;font-size:20px;letter-spacing:-.01em;text-decoration:none}
+.logo b{background:var(--acc);color:var(--accInk);padding:0 6px;border-radius:4px;margin-left:2px}
+.nav ul{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;color:var(--mute);display:inline-block;padding:10px 0}
+.nav ul a:hover{color:var(--ink)}
+</style>
+<nav class="nav">
+  <a class="logo" href="#top">Adlarity<b>.ai</b></a>
+  <ul>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(34px,4.6vw,52px);margin-bottom:18px}
+.hero .lede{font-size:17px;margin-bottom:28px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.stage{position:relative;aspect-ratio:1/1;background:radial-gradient(60% 55% at 50% 38%,#2c2c2f 0%,#121213 62%,#0b0b0c 100%);border-radius:28px;overflow:hidden;isolation:isolate}
+.stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:24%;background:linear-gradient(#0b0b0c00,#0b0b0c);z-index:3;pointer-events:none}
+.rig{position:absolute;inset:0;perspective:1100px;display:grid;place-items:center;padding-bottom:9%}
+.prod{position:relative;height:70%;aspect-ratio:540/1025;transform-style:preserve-3d;animation:tilt 7s cubic-bezier(.45,0,.2,1) infinite}
+.prod>*{position:absolute;inset:0;width:100%;height:100%}
+.frame{filter:drop-shadow(0 30px 30px rgba(0,0,0,.55))}
+.panel{animation:panel 7s cubic-bezier(.16,1,.3,1) infinite}
+.shine{-webkit-mask:url(img/case.webp) center/100% 100% no-repeat;mask:url(img/case.webp) center/100% 100% no-repeat;overflow:hidden;mix-blend-mode:screen}
+.shine i{position:absolute;top:-10%;bottom:-10%;width:38%;left:31%;background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.0) 20%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 80%,transparent 100%);transform:translateX(-260%) skewX(-12deg);animation:sweep 7s ease-in-out infinite}
+.refl{top:100%!important;transform:scaleY(-1);opacity:.18;-webkit-mask:linear-gradient(to top,#000 0%,transparent 35%);mask:linear-gradient(to top,#000 0%,transparent 35%)}
+.ring{position:absolute;left:50%;top:44%;width:46%;aspect-ratio:1;border-radius:50%;border:2px solid #ffe600;transform:translate(-50%,-50%) scale(.4);opacity:0;animation:ring 7s ease-out infinite;z-index:2;pointer-events:none}
+.glow{position:absolute;left:50%;top:44%;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,230,0,.28),transparent 60%);transform:translate(-50%,-50%);opacity:0;animation:glow 7s ease-out infinite;pointer-events:none}
+@keyframes tilt{0%{transform:translateY(24px) rotateY(-40deg) scale(.92);opacity:0;filter:blur(10px)}14%{opacity:1;filter:blur(0)}30%{transform:rotateY(-6deg)}40%{transform:none}62%{transform:rotateY(22deg) rotateX(4deg)}82%{transform:rotateY(-14deg)}93%{transform:none;opacity:1}100%{transform:translateY(-12px);opacity:0}}
+@keyframes panel{0%,15%{transform:translate3d(0,55%,0) scale(1.45) rotate(-10deg);opacity:0;filter:blur(12px)}21%{opacity:1}33%{transform:translate3d(0,-1%,0) scale(1.01);filter:blur(0)}36%,100%{transform:none;opacity:1}}
+@keyframes sweep{0%,46%{transform:translateX(-260%) skewX(-12deg)}66%,100%{transform:translateX(260%) skewX(-12deg)}}
+@keyframes ring{0%,33%{opacity:0;transform:translate(-50%,-50%) scale(.4)}35%{opacity:.9}52%,100%{opacity:0;transform:translate(-50%,-50%) scale(1.5)}}
+@keyframes glow{0%,32%{opacity:0}36%{opacity:1}60%,100%{opacity:0}}
+.tag{position:absolute;left:18px;top:18px;background:var(--acc);color:var(--accInk);font-weight:500;font-size:14px;padding:8px 14px;border-radius:999px;z-index:4}
+.steps-mini{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:#9a9a95;padding:0 12px;z-index:4}
+.steps-mini span{white-space:nowrap}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.stage{order:-1;aspect-ratio:4/3}}
+</style>
+<header class="band" id="top">
+  <div class="wrap hero">
+    <div>
+      <h1>Product videos and visuals for e-commerce brands</h1>
+      <p class="lede">I turn the product photos you already have into scroll-stopping videos and images for marketplace listings, your website and social media. No photoshoot needed.</p>
+      <div class="ctas">
+        <a class="btn" href="#work">See sample work</a>
+        <a class="btn ghost" href="#contact">Get a free sample</a>
+      </div>
+    </div>
+    <div class="stage" role="img" aria-label="Animation of a real phone case: the patterned back panel flies in and locks into the chrome frame, then the case tilts while a light sweeps across it">
+      <div class="glow"></div>
+      <div class="rig">
+        <div class="prod">
+          <img class="frame" src="img/frame.webp" alt="">
+          <img class="panel" src="img/panel.webp" alt="">
+          <div class="shine"><i></i></div>
+          <img class="refl" src="img/case.webp" alt="">
+        </div>
+      </div>
+      <div class="ring"></div>
+      <span class="tag">Motion graphics from one product photo</span>
+      <div class="steps-mini"><span>Assemble</span><span>·</span><span>Reveal</span><span>·</span><span>Shine</span></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.work{background:var(--plane)}
+.head{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:end;justify-content:space-between;margin-bottom:32px}
+.note{font-size:13px;color:var(--mute)}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px}
+.card{background:var(--bg);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.card h3{font-size:20px}
+.card p{color:var(--mute);font-size:15px}
+.thumbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.thumbs img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;background:var(--plane)}
+.outs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.out{position:relative}
+.out .shot{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:radial-gradient(90% 90% at 50% 30%,var(--bg),var(--plane))}
+.out .shot img{position:absolute;inset:0;margin:auto;height:86%;width:auto;object-fit:contain}
+.out .shot.full img{height:100%;width:100%;object-fit:cover}
+.play{position:absolute;right:10px;bottom:10px;width:44px;height:44px;border-radius:50%;background:var(--acc);display:grid;place-items:center}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.meta span{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.link{font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.link:hover{text-decoration:underline}
+@media(max-width:980px){.case{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.outs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band work" id="work">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Sample project: a phone case listing</h2>
+        <p class="lede" style="margin-top:12px">From a handful of photos to three ready-to-use clips for a marketplace listing and social media.</p>
+      </div>
+      <p class="note">Concept sample made from the brand's public listing photos. Not a commissioned project.</p>
+    </div>
+    <div class="case">
+      <article class="card">
+        <h3>What I started with</h3>
+        <p>Four product photos from the listing: one studio shot and three lifestyle shots.</p>
+        <div class="thumbs">
+          <img src="img/pp1.webp" alt="Studio photo of the case" loading="lazy">
+          <img src="img/pp2.webp" alt="Case on a notebook on a marble table" loading="lazy">
+          <img src="img/pp3.webp" alt="Case held in hand" loading="lazy">
+          <img src="img/pp4.webp" alt="Case held in hand, front view" loading="lazy">
+        </div>
+      </article>
+      <div class="outs" id="outs"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:32px}
+.svc div{background:var(--bg);padding:24px;display:flex;flex-direction:column;gap:10px}
+.svc h3{font-size:20px}
+.svc p{color:var(--mute);font-size:15px}
+@media(max-width:900px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.svc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="services">
+  <div class="wrap">
+    <h2>What I make</h2>
+    <p class="lede" style="margin-top:12px">For brands selling on Amazon, Flipkart, their own websites and social media.</p>
+    <div class="svc" id="svc"></div>
+  </div>
+</section>
+
+<style>
+.process{background:var(--ink);color:var(--bg)}
+.process .lede{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:36px;list-style:none;padding:0}
+.steps li{border-top:3px solid var(--bg);padding-top:18px;display:flex;flex-direction:column;gap:10px}
+.steps li:first-child{border-color:var(--acc)}
+.steps h3{font-size:22px}
+.steps p{opacity:.75;font-size:15px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band process" id="process">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="lede" style="margin-top:12px">You see a low-cost draft before anything is finalised, so changes stay quick.</p>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start}
+.about p+p{margin-top:14px}
+.about .lede{font-size:17px}
+.facts{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.facts li{padding:16px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.facts b{font-weight:500;font-size:18px}
+.facts span{color:var(--mute);font-size:15px}
+@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="about">
+  <div class="wrap about">
+    <div>
+      <h2>Why work with me</h2>
+      <p class="lede" style="margin-top:16px">Studio-quality product content, made faster and for less than a traditional shoot, so your whole catalogue can look its best.</p>
+    </div>
+    <ul class="facts" id="facts"></ul>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--acc);color:var(--accInk)}
+.contact .lede{color:#333}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.cbox{background:#fff;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:6px}
+.cbox dt{font-size:13px;color:#5c5c58}
+.cbox dd{margin:0 0 10px;font-size:18px;font-weight:500;overflow-wrap:anywhere}
+.cbox dd.blank{border:1.5px dashed #b5b5ae;border-radius:10px;padding:8px 12px;color:#8a8a84;font-weight:400;font-size:15px}
+@media(max-width:760px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band contact" id="contact">
+  <div class="wrap cgrid">
+    <div>
+      <h2>Want to see your product in motion?</h2>
+      <p class="lede" style="margin-top:14px">Send me the listing link for one product. I'll make a free sample video so you can judge it on your own catalogue.</p>
+    </div>
+    <dl class="cbox">
+      <dt>Name</dt><dd>Adith, Bengaluru</dd>
+      <dt>Email</dt><dd><a href="mailto:adlarity@gmail.com">adlarity@gmail.com</a></dd>
+      <dt>Phone</dt><dd><a href="tel:+918762489093">+91 87624 89093</a></dd>
+    </dl>
+  </div>
+</section>
+
+<style>
+footer{padding:24px max(5vw,16px);font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+</style>
+<footer><div class="wrap">© 2026 Adlarity. Product videos are AI-generated from client-supplied photos.</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const play='<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3l10 6-10 6z" fill="#111"/></svg>';
+const outs=[
+  {t:'360° spin',d:'A close-up, full turn of the case on a clean studio backdrop, showing the back, the chrome edges and the front.',img:'pp1.webp',full:false,tags:['6 seconds','16:9','720p'],url:'https://d8j0ntlcm91z4.cloudfront.net/user_3Mn1XBk0H6VjAITVLeN6aB2dX2E/hf_20261207_152148_8600a604-eb91-4a0a-8881-8fe06935b6a8.mp4'},
+  {t:'Assembly animation',d:'The bumper and back panel fly in and click onto the phone, then the finished case spins once.',img:'pp1.webp',full:false,tags:['7 seconds','16:9','Draft'],url:'https://d8j0ntlcm91z4.cloudfront.net/user_3Mn1XBk0H6VjAITVLeN6aB2dX2E/hf_20261207_182503_6463bf3f-53fd-450c-9fee-a563f7578a00.mp4'},
+  {t:'Studio and lifestyle',d:'A studio reveal that moves into a styled lifestyle scene matching the brand\'s existing look.',img:'pp2.webp',full:true,tags:['10 seconds','16:9','Draft'],url:'https://d8j0ntlcm91z4.cloudfront.net/user_3Mn1XBk0H6VjAITVLeN6aB2dX2E/hf_20261207_150950_79cfc7de-fe90-4477-a679-ad5719ebce8a.mp4'}
+];
+document.getElementById('outs').innerHTML=outs.map(o=>`<article class="card out">
+  <a class="shot${o.full?' full':''}" href="${esc(o.url)}" target="_blank" rel="noopener" aria-label="Watch the ${esc(o.t)} video"><img src="img/${esc(o.img)}" alt="" loading="lazy"><span class="play">${play}</span></a>
+  <h3>${esc(o.t)}</h3><p>${esc(o.d)}</p>
+  <div class="meta">${o.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+  <a class="link" href="${esc(o.url)}" target="_blank" rel="noopener">Watch video →</a>
+</article>`).join('');
+
+const svc=[
+  ['360° product spins','Full-turn videos that show every side of the product, ready to upload as listing videos.'],
+  ['Assembly and motion ads','Parts that fly in and click together, plus light sweeps and close-ups for ads.'],
+  ['Lifestyle scenes','Your product placed in styled settings that match your brand, as stills or short clips.'],
+  ['Catalogue images','Clean listing images, alternate angles and colour variants from your existing photos.'],
+  ['Reels and ad versions','Vertical 9:16 versions of every video for Instagram Reels and paid social.'],
+  ['New design launches','Every new design gets full visuals from day one, without booking a shoot.']
+];
+document.getElementById('svc').innerHTML=svc.map(([h,p])=>`<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+
+const steps=[
+  ['Send your photos','Share the listing link or a few product photos, and tell me which styles you want.'],
+  ['Review a draft','I send a quick preview of the motion and style. Ask for any changes here.'],
+  ['Get final files','Once you approve, I deliver the full-quality videos and images in the sizes you need.']
+];
+const facts=[
+  ['No photoshoot costs','No photographer, studio, models or props to book. Your existing product photos are enough.'],
+  ['Faster launches','New products go live with full videos and images in days, not weeks.'],
+  ['Listings that stand out','Video and rich visuals help shoppers understand your product and choose you over similar listings.'],
+  ['Fewer surprises for buyers','Showing every angle and detail sets the right expectations before purchase.'],
+  ['One shoot, every channel','Each asset comes in sizes for marketplaces, your website, Reels and ads.'],
+  ['Your product stays accurate','Shape, colours and details match your real product in every frame.']
+];
+document.getElementById('facts').innerHTML=facts.map(([h,p])=>`<li><b>${esc(h)}</b><span>${esc(p)}</span></li>`).join('');
+
+document.getElementById('steps').innerHTML=steps.map(([h,p])=>`<li><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('');
+}
+</script>
+</body>
+</html>
