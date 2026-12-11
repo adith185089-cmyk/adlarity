@@ -120,7 +120,10 @@ img{display:block;max-width:100%}
 .out .shot{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:radial-gradient(90% 90% at 50% 30%,var(--bg),var(--plane))}
 .out .shot img{position:absolute;inset:0;margin:auto;height:86%;width:auto;object-fit:contain}
 .out .shot.full img{height:100%;width:100%;object-fit:cover}
-.play{position:absolute;right:10px;bottom:10px;width:44px;height:44px;border-radius:50%;background:var(--acc);display:grid;place-items:center}
+.out .shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+.out .shot.live video{opacity:1}
+.out .shot.live .play{opacity:0}
+.play{transition:opacity .3s;position:absolute;right:10px;bottom:10px;width:44px;height:44px;border-radius:50%;background:var(--acc);display:grid;place-items:center}
 .meta{display:flex;flex-wrap:wrap;gap:6px}
 .meta span{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
 .link{font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:44px}
@@ -246,12 +249,19 @@ const outs=[
   {t:'Studio and lifestyle',d:'A studio reveal that moves into a styled lifestyle scene matching the brand\'s existing look.',img:'pp2.webp',full:true,tags:['10 seconds','16:9','Draft'],url:'https://d8j0ntlcm91z4.cloudfront.net/user_3Mn1XBk0H6VjAITVLeN6aB2dX2E/hf_20261207_150950_79cfc7de-fe90-4477-a679-ad5719ebce8a.mp4'}
 ];
 document.getElementById('outs').innerHTML=outs.map(o=>`<article class="card out">
-  <a class="shot${o.full?' full':''}" href="${esc(o.url)}" target="_blank" rel="noopener" aria-label="Watch the ${esc(o.t)} video"><img src="img/${esc(o.img)}" alt="" loading="lazy"><span class="play">${play}</span></a>
+  <a class="shot${o.full?' full':''}" href="${esc(o.url)}" target="_blank" rel="noopener" aria-label="Watch the ${esc(o.t)} video"><img src="img/${esc(o.img)}" alt="" loading="lazy"><video src="${esc(o.url)}" muted loop playsinline preload="none" aria-hidden="true"></video><span class="play">${play}</span></a>
   <h3>${esc(o.t)}</h3><p>${esc(o.d)}</p>
   <div class="meta">${o.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
   <a class="link" href="${esc(o.url)}" target="_blank" rel="noopener">Watch video →</a>
 </article>`).join('');
 
+
+const vids=[...document.querySelectorAll('.out video')];
+vids.forEach(v=>v.addEventListener('playing',()=>v.parentElement.classList.add('live')));
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.4});
+  vids.forEach(v=>vio.observe(v));
+}
 const svc=[
   ['360° product spins','Full-turn videos that show every side of the product, ready to upload as listing videos.'],
   ['Assembly and motion ads','Parts that fly in and click together, plus light sweeps and close-ups for ads.'],
